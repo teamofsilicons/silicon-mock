@@ -76,7 +76,7 @@ export function ChatPane({ state, mobile }: { state: MockState; mobile: boolean 
         ))}
       </div>
       <div className="composer">
-        <PlusIcon size={18} color="var(--muted-foreground)" />
+        <PlusIcon size={20} color="var(--muted-foreground)" />
         {typed ? (
           <span className="typed">
             {state.composerText}
@@ -90,7 +90,7 @@ export function ChatPane({ state, mobile }: { state: MockState; mobile: boolean 
             <ArrowUpIcon size={17} />
           </span>
         ) : (
-          <MicIcon size={18} color="var(--muted-foreground)" />
+          <MicIcon size={20} color="var(--muted-foreground)" />
         )}
       </div>
     </div>

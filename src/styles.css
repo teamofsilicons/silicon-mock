@@ -878,28 +878,29 @@ input[type="range"] {
 .composer {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 16px;
+  padding: 20px 18px;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   flex: none;
 }
 
 .composer .placeholder {
   flex: 1;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted-foreground);
 }
 
 .composer .typed {
   flex: 1;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--foreground);
 }
 
 .composer .caret {
   display: inline-block;
   width: 1.5px;
-  height: 16px;
+  height: 18px;
   background: var(--foreground);
   vertical-align: -3px;
   margin-left: 1px;
