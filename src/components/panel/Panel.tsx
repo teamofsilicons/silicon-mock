@@ -485,6 +485,13 @@ export function Panel({ state, patch }: { state: MockState; patch: Patch }) {
 
       <div className="section">
         <h3>Conversation</h3>
+        <div className="row">
+          <Check
+            label="save contact button"
+            checked={state.showSaveContact}
+            onChange={(showSaveContact) => patch((s) => ({ ...s, showSaveContact }))}
+          />
+        </div>
         {state.messages.map((m, i) => (
           <MessageEditor key={m.id} message={m} index={i} count={state.messages.length} patch={patch} />
         ))}

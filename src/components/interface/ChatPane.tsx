@@ -63,10 +63,12 @@ export function ChatPane({ state, mobile }: { state: MockState; mobile: boolean 
           <div className="ch-handle">@{state.peer.handle}</div>
         </div>
         <span className="spacer" />
-        <span className="save-contact">
-          <PersonPlusIcon size={14} />
-          Save Contact
-        </span>
+        {state.showSaveContact && (
+          <span className="save-contact">
+            <PersonPlusIcon size={14} />
+            Save Contact
+          </span>
+        )}
         <SearchIcon size={16} />
       </div>
       <div className="hairline-divider" />

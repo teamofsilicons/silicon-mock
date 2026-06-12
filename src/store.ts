@@ -82,6 +82,8 @@ export interface MockState {
   messages: Message[];
   rooms: SidebarRoom[];
   composerText: string;
+  /** show the "Save Contact" button in the chat header */
+  showSaveContact: boolean;
   searchText: string;
   teamTabs: string;
   activeTeamTab: string;
@@ -188,6 +190,7 @@ export const defaultState = (): MockState => ({
     },
   ],
   composerText: "",
+  showSaveContact: false,
   searchText: "",
   teamTabs: "TOS, demo",
   activeTeamTab: "TOS",
