@@ -12,9 +12,17 @@ import { MacWindow, WindowsBrowser } from "./chrome/Windows";
 import { ChatPane } from "./interface/ChatPane";
 import { RoomListPane } from "./interface/RoomListPane";
 
-function SplitLayout({ state, topInset }: { state: MockState; topInset: number }) {
+function SplitLayout({
+  state,
+  topInset,
+  bottomInset = 0,
+}: {
+  state: MockState;
+  topInset: number;
+  bottomInset?: number;
+}) {
   return (
-    <div className="iface in-window" style={{ paddingTop: topInset }}>
+    <div className="iface in-window" style={{ paddingTop: topInset, paddingBottom: bottomInset }}>
       <div className="split">
         <RoomListPane state={state} sidebar />
         <ChatPane state={state} mobile={false} />
@@ -46,7 +54,7 @@ export function DeviceFrame({ state }: { state: MockState }) {
       <div className="shot" style={{ width: spec.w, height: spec.h }}>
         {chrome.island && <div className="dynamic-island" />}
         <IosStatusBar chrome={chrome} ipad={false} />
-        <PhoneContent state={state} top={54} bottom={chrome.homeIndicator ? 4 : 0} />
+        <PhoneContent state={state} top={54} bottom={chrome.homeIndicator ? 24 : 0} />
         {chrome.homeIndicator && <div className="home-indicator" />}
       </div>
     );
@@ -58,7 +66,7 @@ export function DeviceFrame({ state }: { state: MockState }) {
       <div className="shot" style={{ width: spec.w, height: spec.h }}>
         {chrome.punchHole && <div className="punch-hole" />}
         <AndroidStatusBar chrome={chrome} />
-        <PhoneContent state={state} top={38} bottom={navButtons ? 44 : 0} />
+        <PhoneContent state={state} top={38} bottom={navButtons ? 44 : 20} />
         {navButtons ? <AndroidNavButtons /> : <div className="android-nav-gesture" />}
       </div>
     );
@@ -68,7 +76,7 @@ export function DeviceFrame({ state }: { state: MockState }) {
     return (
       <div className="shot ipad" style={{ width: spec.w, height: spec.h }}>
         <IosStatusBar chrome={chrome} ipad />
-        <SplitLayout state={state} topInset={24} />
+        <SplitLayout state={state} topInset={24} bottomInset={chrome.homeIndicator ? 18 : 0} />
         {chrome.homeIndicator && <div className="home-indicator" />}
       </div>
     );
