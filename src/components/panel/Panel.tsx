@@ -187,19 +187,22 @@ function MessageEditor({
   return (
     <div className="msg-card">
       <div className="row">
-        <Seg
-          value={message.mine ? "mine" : "theirs"}
-          options={[
-            { v: "theirs", label: "received" },
-            { v: "mine", label: "sent" },
-          ]}
-          onPick={(v) => update({ mine: v === "mine" })}
-        />
+        {message.kind !== "date" && (
+          <Seg
+            value={message.mine ? "mine" : "theirs"}
+            options={[
+              { v: "theirs", label: "received" },
+              { v: "mine", label: "sent" },
+            ]}
+            onPick={(v) => update({ mine: v === "mine" })}
+          />
+        )}
         <Seg
           value={message.kind}
           options={[
             { v: "text", label: "text" },
             { v: "voice", label: "voice" },
+            { v: "date", label: "date" },
           ]}
           onPick={(v) => update({ kind: v })}
         />
@@ -214,7 +217,16 @@ function MessageEditor({
           ✕
         </button>
       </div>
-      {message.kind === "text" ? (
+      {message.kind === "date" ? (
+        <div className="row">
+          <Text
+            label="date band label"
+            value={message.text}
+            onChange={(text) => update({ text })}
+            placeholder="18 June"
+          />
+        </div>
+      ) : message.kind === "text" ? (
         <div className="row">
           <textarea
             value={message.text}
@@ -238,25 +250,27 @@ function MessageEditor({
           </div>
         </div>
       )}
-      <div className="row">
-        <Text label="time label" value={message.time} onChange={(time) => update({ time })} />
-        {message.mine ? (
-          <div className="field">
-            <span className="field-label">receipt</span>
-            <Seg
-              value={message.receipt}
-              options={[
-                { v: "none", label: "—" },
-                { v: "sent", label: "✓" },
-                { v: "read", label: "✓✓" },
-              ]}
-              onPick={(receipt) => update({ receipt })}
-            />
-          </div>
-        ) : (
-          <div className="field" />
-        )}
-      </div>
+      {message.kind !== "date" && (
+        <div className="row">
+          <Text label="time label" value={message.time} onChange={(time) => update({ time })} />
+          {message.mine ? (
+            <div className="field">
+              <span className="field-label">receipt</span>
+              <Seg
+                value={message.receipt}
+                options={[
+                  { v: "none", label: "—" },
+                  { v: "sent", label: "✓" },
+                  { v: "read", label: "✓✓" },
+                ]}
+                onPick={(receipt) => update({ receipt })}
+              />
+            </div>
+          ) : (
+            <div className="field" />
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -495,29 +509,54 @@ export function Panel({ state, patch }: { state: MockState; patch: Patch }) {
         {state.messages.map((m, i) => (
           <MessageEditor key={m.id} message={m} index={i} count={state.messages.length} patch={patch} />
         ))}
-        <button
-          className="add-btn"
-          onClick={() =>
-            patch((s) => ({
-              ...s,
-              messages: [
-                ...s.messages,
-                {
-                  id: uid(),
-                  mine: s.messages.length % 2 === 0,
-                  kind: "text",
-                  text: "new message",
-                  durationSec: 8,
-                  time: "now",
-                  receipt: "read",
-                  transcription: false,
-                },
-              ],
-            }))
-          }
-        >
-          + add message
-        </button>
+        <div className="row">
+          <button
+            className="add-btn"
+            onClick={() =>
+              patch((s) => ({
+                ...s,
+                messages: [
+                  ...s.messages,
+                  {
+                    id: uid(),
+                    mine: s.messages.length % 2 === 0,
+                    kind: "text",
+                    text: "new message",
+                    durationSec: 8,
+                    time: "9:41 AM",
+                    receipt: "read",
+                    transcription: false,
+                  },
+                ],
+              }))
+            }
+          >
+            + add message
+          </button>
+          <button
+            className="add-btn"
+            onClick={() =>
+              patch((s) => ({
+                ...s,
+                messages: [
+                  ...s.messages,
+                  {
+                    id: uid(),
+                    mine: false,
+                    kind: "date",
+                    text: "Today",
+                    durationSec: 0,
+                    time: "",
+                    receipt: "none",
+                    transcription: false,
+                  },
+                ],
+              }))
+            }
+          >
+            + add date
+          </button>
+        </div>
         <div className="row" style={{ marginTop: 8 }}>
           <Text
             label="composer text (empty = placeholder)"

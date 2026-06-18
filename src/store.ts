@@ -25,7 +25,8 @@ export type Receipt = "none" | "sent" | "read";
 export interface Message {
   id: string;
   mine: boolean;
-  kind: "text" | "voice";
+  /** "date" renders a centered day band (its `text` is the label, e.g. "18 June") */
+  kind: "text" | "voice" | "date";
   text: string;
   /** voice note length, seconds */
   durationSec: number;
@@ -128,11 +129,21 @@ export const defaultState = (): MockState => ({
   messages: [
     {
       id: uid(),
+      mine: false,
+      kind: "date",
+      text: "18 June",
+      durationSec: 0,
+      time: "",
+      receipt: "none",
+      transcription: false,
+    },
+    {
+      id: uid(),
       mine: true,
       kind: "text",
       text: "hey — can you pull the Q2 numbers before standup?",
       durationSec: 4,
-      time: "19h",
+      time: "9:41 AM",
       receipt: "read",
       transcription: false,
     },
@@ -142,7 +153,7 @@ export const defaultState = (): MockState => ({
       kind: "text",
       text: "on it. revenue is up 14% — sending the full sheet in a sec.",
       durationSec: 4,
-      time: "19h",
+      time: "9:42 AM",
       receipt: "none",
       transcription: false,
     },
@@ -152,7 +163,7 @@ export const defaultState = (): MockState => ({
       kind: "voice",
       text: "",
       durationSec: 16,
-      time: "5h",
+      time: "9:43 AM",
       receipt: "none",
       transcription: true,
     },

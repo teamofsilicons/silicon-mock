@@ -12,6 +12,11 @@
   --muted-foreground: #5d5953;
   --accent: #e5e0d7;
   --bubble-received: #f4f0e7;
+  /* section surfaces — the interface layers depth on the flat canvas: the
+     sidebar/navbar read a touch lighter, raised surfaces (composer) lighter
+     still. Mirrors silicon-interface globals.css --sidebar / --elevated. */
+  --sidebar: #f5f0e7;
+  --elevated: #f4f0e8;
   --destructive: #9a3f3f;
   --success: #2d6b41;
   --warning: #c9b99a;
@@ -565,6 +570,7 @@ input[type="range"] {
   width: 340px;
   flex: none;
   border-right: 1px solid var(--border);
+  background: var(--sidebar);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -771,12 +777,29 @@ input[type="range"] {
 .msgs {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  /* scroll the thread instead of clipping it — lets long conversations be
+     scrolled through and captured a screenful at a time */
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 16px 14px 10px;
+  /* keep the scrollbar out of the exported pixels */
+  scrollbar-width: none;
+}
+
+.msgs::-webkit-scrollbar {
+  display: none;
+}
+
+/* the track holds the rows; margin-top:auto bottom-anchors a short thread
+   (newest resting above the composer) yet collapses to 0 once the thread
+   overflows, so it scrolls naturally top-to-bottom */
+.msgs-track {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+  margin-top: auto;
 }
 
 .msg-row {
@@ -806,17 +829,29 @@ input[type="range"] {
 }
 
 .bubble.received {
+  /* received bubbles lift on fill alone — no border (matches the interface,
+     where the lighter --bubble-received reads against the beige canvas) */
   background: var(--bubble-received);
-  border: 1px solid var(--border);
+}
+
+/* day band: a centered date divider between messages (e.g. "18 June") */
+.day-band {
+  align-self: stretch;
+  text-align: center;
+  margin: 10px 0 2px;
+  font-size: 10px;
+  color: var(--muted-foreground);
 }
 
 .msg-meta {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   margin-top: 4px;
-  font-family: var(--font-mono);
+  /* clock times render in the body face with tabular figures (not mono),
+     matching the interface's message timestamps */
   font-size: 10px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
 
@@ -882,6 +917,7 @@ input[type="range"] {
   padding: 20px 18px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  background: var(--elevated);
   flex: none;
 }
 
