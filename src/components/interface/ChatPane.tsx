@@ -1,6 +1,8 @@
 // The conversation — header, message timeline, composer. `mobile` adds the
 // back chevron; inside the split it fills the right pane.
 
+import { useLayoutEffect, useRef } from "react";
+
 import type { Message, MockState } from "../../store";
 import {
   ArrowUpIcon,
@@ -10,9 +12,9 @@ import {
   DoubleCheckIcon,
   formatDuration,
   MicIcon,
+  PaperclipIcon,
   PersonPlusIcon,
   PlayIcon,
-  PlusIcon,
   SearchIcon,
   Waveform,
 } from "./bits";
@@ -27,6 +29,10 @@ function Receipt({ message }: { message: Message }) {
 }
 
 function MessageRow({ message }: { message: Message }) {
+  // A day band: a centered date divider in the timeline, no bubble or meta.
+  if (message.kind === "date") {
+    return <div className="day-band">{message.text}</div>;
+  }
   return (
     <div className={`msg-row ${message.mine ? "mine" : "theirs"}`}>
       {message.kind === "voice" ? (
@@ -53,6 +59,16 @@ function MessageRow({ message }: { message: Message }) {
 
 export function ChatPane({ state, mobile }: { state: MockState; mobile: boolean }) {
   const typed = state.composerText.trim();
+  const msgsRef = useRef<HTMLDivElement>(null);
+
+  // Open on the newest message (resting above the composer) and re-anchor when
+  // the thread changes — but leave the user's manual scroll alone, so they can
+  // page up through a long conversation and export each screenful.
+  useLayoutEffect(() => {
+    const el = msgsRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [state.messages, state.device, state.phoneScreen]);
+
   return (
     <div className={mobile ? "iface" : "chat-pane"}>
       <div className="ch-header">
@@ -72,13 +88,15 @@ export function ChatPane({ state, mobile }: { state: MockState; mobile: boolean 
         <SearchIcon size={16} />
       </div>
       <div className="hairline-divider" />
-      <div className="msgs">
-        {state.messages.map((m) => (
-          <MessageRow key={m.id} message={m} />
-        ))}
+      <div className="msgs" ref={msgsRef}>
+        <div className="msgs-track">
+          {state.messages.map((m) => (
+            <MessageRow key={m.id} message={m} />
+          ))}
+        </div>
       </div>
       <div className="composer">
-        <PlusIcon size={20} color="var(--muted-foreground)" />
+        <PaperclipIcon size={20} color="var(--muted-foreground)" />
         {typed ? (
           <span className="typed">
             {state.composerText}

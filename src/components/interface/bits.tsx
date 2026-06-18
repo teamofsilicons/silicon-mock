@@ -101,6 +101,12 @@ export const PlusIcon = (p: IconProps) => (
   </svg>
 );
 
+export const PaperclipIcon = (p: IconProps) => (
+  <svg {...baseProps(p)}>
+    <path d="M21.4 11.05l-8.49 8.49a5 5 0 0 1-7.07-7.07l8.49-8.49a3.33 3.33 0 0 1 4.71 4.71l-8.5 8.49a1.67 1.67 0 0 1-2.36-2.36l7.78-7.78" />
+  </svg>
+);
+
 export const MicIcon = (p: IconProps) => (
   <svg {...baseProps(p)}>
     <rect x="9" y="2.5" width="6" height="11.5" rx="3" />
